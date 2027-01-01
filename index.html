@@ -86,6 +86,7 @@ td:last-child{font-family:"Barlow Condensed",sans-serif;font-weight:700;font-siz
 .bib-num{font-family:"Barlow Condensed",sans-serif;font-style:italic;font-weight:800;font-size:clamp(84px,27vw,138px);line-height:.88;letter-spacing:-.02em;font-variant-numeric:tabular-nums;margin-top:4px!important}
 .bib-num small{font-family:"Gothic A1",sans-serif;font-style:normal;font-size:.22em;letter-spacing:-.02em;margin-left:6px;font-weight:800}
 .bib-of{font-size:14px;font-weight:700;opacity:.8;margin-top:6px!important}
+.bib-cv{font-size:12px;opacity:.75;margin-top:2px!important}
 .bib-who{font-size:14px;margin-top:18px!important;z-index:2}
 .bib-who .nm{opacity:.8}
 .bib-who .chip{margin-left:6px;font-size:13px}
@@ -192,7 +193,7 @@ td:last-child{font-family:"Barlow Condensed",sans-serif;font-weight:700;font-siz
 
 <section id="out" hidden aria-live="polite"></section>
 
-<p class="foot">순위 자료: 2026 대구마라톤 풀코스 기록 분포(immarathon.com, 완주 9,925명), 세계 백분위(RunRepeat, 완주 기록 약 3,500만 건). 2027 대구마라톤: 2월 28일(일) 오전 8시, 국채보상운동기념공원 출발·도착. 계산 방식: 리겔 공식(지수 1.06·1.10·1.15). 거리가 21.1km가 아닌 기록(준비운동 포함 등)은 빼고 넣어 주세요. 입력값은 이 휴대폰 밖으로 나가지 않아요(사진 읽기를 쓸 때만 사진이 분석에 쓰여요).</p>
+<p class="foot">순위 자료: 2026 대구마라톤 풀코스 기록 분포(immarathon.com, 완주 9,925명), 세계 백분위(RunRepeat, 완주 기록 약 3,500만 건). 2027 대구마라톤: 2월 28일(일) 오전 8시, 국채보상운동기념공원 출발·도착 도심 순환 코스(2026은 대구스타디움 코스). 계산 방식: 리겔 공식(지수 1.06·1.10·1.15). 거리가 21.1km가 아닌 기록(준비운동 포함 등)은 빼고 넣어 주세요. 입력값은 이 휴대폰 밖으로 나가지 않아요(사진 읽기를 쓸 때만 사진이 분석에 쓰여요).</p>
 </main>
 <div class="city" aria-hidden="true"><img class="sky" src="skyline.jpg" alt=""></div>
 
@@ -342,9 +343,10 @@ function render(r){
   <div class="bibwrap"><div class="bib m-${mat[0]}" id="card">
     <i class="pin p1"></i><i class="pin p2"></i><i class="pin p3"></i><i class="pin p4"></i>
     <p class="bib-head"><span>ROAD TO MARATHON 2027</span><span>WEEK 01</span></p>
-    <p class="bib-lbl">대회 예상 순위</p>
+    <p class="bib-lbl">2026 기록표 기준 순위</p>
     <p class="bib-num"><span id="bibN">0</span><small>${rankLbl}</small></p>
-    <p class="bib-of">완주자 ${DG.n.toLocaleString()}명 중 · ${rk.txt[0]}</p>
+    <p class="bib-of">2026 완주자 ${DG.n.toLocaleString()}명 중 · ${rk.txt[0]}</p>
+    <p class="bib-cv">2027은 도심 순환 코스로 바뀌어 실제 순위는 달라질 수 있어요</p>
     <p class="bib-who" id="nameOut"></p>
     <p class="bib-tier">${tier[1]}</p>
     <p class="bib-desc">${tier[2]}</p>
@@ -358,7 +360,7 @@ function render(r){
       <b class="v-head">${v.head}</b>
       <div class="meter" role="img" aria-label="5단계 중 ${v.lv}단계">${[1,2,3,4,5].map(i => `<i class="${i <= v.lv ? 'on' : ''}" style="--d:${i}"></i>`).join('')}</div>
       <p>${v.body}</p>
-      ${gr && !gr.d.over ? `<p class="gr">${g[0]} 커트라인 기록이면 대구 ${gr.txt[0]} (${rankNum(gr.d).toLocaleString()}위${gr.d.under ? ' 안' : ''})</p>` : ''}`
+      ${gr && !gr.d.over ? `<p class="gr">${g[0]} 커트라인 기록이면 2026 기록표 ${gr.txt[0]} (${rankNum(gr.d).toLocaleString()}위${gr.d.under ? ' 안' : ''})</p>` : ''}`
       : `<b class="v-head">더 올라갈 목표가 없어요</b><p>남은 건 내 최고 기록을 깨는 것뿐이에요.</p>`}
       <p class="rx"><b>지금 필요한 것</b> ${rx}</p>
       <p class="src">${mat[1]} 배번(예상 기록 기준) · 세계 마라톤 기록 중 ${wTxt} (RunRepeat) · 참고용 추정: 훈련 기록을 리겔 공식으로 환산해 2026 대구마라톤 기록표(immarathon)에 넣은 값</p>
@@ -367,7 +369,7 @@ function render(r){
   <p class="note" style="text-align:center">${still() ? '' : '배번을 손가락으로 움직여 보세요. '}화면을 캡처해서 단톡방에 올려 주세요.</p>
 
   <h2>리더보드</h2>
-  <div class="lbhead"><b>2027 대구마라톤 예상</b><span>2026 완주자 ${DG.n.toLocaleString()}명 기록 기준</span></div>
+  <div class="lbhead"><b>2026 기록표 기준</b><span>완주자 ${DG.n.toLocaleString()}명 · 2027은 코스가 바뀌어 참고용</span></div>
   <ol class="lb">${lb.map(x => x.me
     ? `<li class="me"><span class="r">${x.rank.toLocaleString()}${rankLbl === '위' ? '' : rankLbl.slice(1)}</span><span class="n"><b>나</b></span><span class="t">${fmt(x.t)}</span></li>`
     : `<li><span class="r">${x.rank.toLocaleString()}</span><span class="n">${x.lbl}</span><span class="t">${fmt(x.t)}</span></li>`).join('')}</ol>
@@ -384,22 +386,22 @@ function render(r){
   <button class="sec copy" type="button" id="cp">결과 글로 복사하기</button>
   <p class="note" id="cpMsg"></p>
 
-  <h2>지난 대회에서 배운 것</h2>
-  <div class="fact">작년 대구마라톤은 <b>20~25km에서 612명</b>이 멈췄어요. 그다음 25~30km에서 358명이 더 멈췄어요.</div>
-  <div class="fact">가장 힘든 구간은 <b>35~40km</b>. 완주자 평균이 5km에 40분 18초 걸렸어요(처음 5km는 27분 28초).</div>
-  <div class="fact">후반 기록이 전반과 같거나 더 빠른 완주자는 <b>약 1.1%</b>뿐이었어요. 30km 이후를 지키는 사람이 순위를 올려요.</div>
+  <h2>2027 대구마라톤 코스</h2>
+  <div class="fact"><b>국채보상운동기념공원</b> 출발·도착. 종각네거리에서 감삼역·신매역을 돌아오는 도심 순환 코스예요. 작년(대구스타디움 출발)과 다른 코스라 구간별 작년 기록은 참고하지 않았어요.</div>
+  <div class="fact">2월 28일(일) <b>오전 8시</b> 출발, 작년보다 1시간 빨라요. 풀코스는 약 1만 3천 명 모집이에요(보도 기준). 코스는 계측 뒤 일부 바뀔 수 있어요.</div>
+  <div class="fact">2026 대회 기준, 후반 기록이 전반과 같거나 더 빠른 완주자는 <b>약 1.1%</b>뿐이었어요. 코스가 바뀌어도 30km 이후를 지키는 사람이 순위를 올려요.</div>
 
   <h2>구간 통과 시간 <small style="font-size:14px;font-weight:400;color:var(--mu)">(보통 기준)</small></h2>
   <table><thead><tr><th>지점</th><th>누적 시간</th></tr></thead><tbody>${rows}</tbody></table>
   <h2>이렇게 계산했어요</h2>
   <ul class="why">${r.why.map(x => `<li>${x}</li>`).join('')}</ul>
-  <p class="note">오늘 하프 훈련 기록을 풀코스로 환산한 참고용 결과예요. 예상 순위는 2026 대회 기록표에 넣은 값이라 올해 참가자에 따라 달라져요. 훈련 강도, 장거리 적응, 날씨, 코스, 보급에 따라 실제 기록도 달라질 수 있어요. 무리한 페이스보다 안전한 완주를 먼저 생각하세요.</p>`;
+  <p class="note">오늘 하프 훈련 기록을 풀코스로 환산한 참고용 결과예요. 순위는 2026 대회(대구스타디움 코스) 기록표에 넣은 값이라 올해 코스와 참가자에 따라 달라져요. 훈련 강도, 장거리 적응, 날씨, 코스, 보급에 따라 실제 기록도 달라질 수 있어요. 무리한 페이스보다 안전한 완주를 먼저 생각하세요.</p>`;
   const nm = document.createElement('span'); nm.className = 'nm'; nm.textContent = name; $('nameOut').append(nm);
   if (cur.crew && Object.hasOwn(CREW, cur.crew)) { const c = document.createElement('span'); c.className = 'chip ' + CREW[cur.crew]; c.textContent = cur.crew; $('nameOut').append(c); }
   countUp($('bibN'), myRank, n => n.toLocaleString());
   tilt($('card'));
   $('cp').addEventListener('click', async () => {
-    const lines = [`[ROAD TO MARATHON 2027 · WEEK 01 HALF RACE]`, `${name}${cur.crew ? ` (${cur.crew})` : ''} "${tier[1]}"`, `하프 ${fmt(cur.t)} → 풀코스 예상 ${fmt(T)} (보통 기준)`, `대회 예상 순위 약 ${myRank.toLocaleString()}${rankLbl} / ${DG.n.toLocaleString()}명 (${rk.txt[0]}, 2026 기록표 기준)`];
+    const lines = [`[ROAD TO MARATHON 2027 · WEEK 01 HALF RACE]`, `${name}${cur.crew ? ` (${cur.crew})` : ''} "${tier[1]}"`, `하프 ${fmt(cur.t)} → 풀코스 예상 ${fmt(T)} (보통 기준)`, `2026 기록표 기준 약 ${myRank.toLocaleString()}${rankLbl} / ${DG.n.toLocaleString()}명 (${rk.txt[0]}, 2027은 코스 변경으로 달라질 수 있음)`];
     if (rm) lines.push(rm.slowest ? '이번 RM 하프 훈련 집계 기록보다 느림' : `이번 RM 하프 훈련 기록표에 넣으면 ${rm.rank}위 / ${rm.total}명`);
     if (v) lines.push(`${auto ? '다음 단계 ' : '목표 '}${g[0]}: ${v.head} (5단계 중 ${v.lv})`, v.body);
     lines.push(`지금 필요한 것: ${rx}`);
