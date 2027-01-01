@@ -4,13 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f6f5f1">
+<meta name="color-scheme" content="only light">
 <title>대구마라톤 풀코스 예상 기록</title>
 <meta name="claude:search" content="하프마라톤 기록을 넣으면 풀코스 예상 기록을 계산하고, 지난 대회 실제 완주자 기록 분포와 세계 마라톤 백분위에 넣어 상위 몇 퍼센트·몇 등권인지 보여주는 휴대폰용 계산기입니다. 별명과 다음 목표, 구간표가 담긴 공유 카드를 만들어 줍니다. 마라톤 순위 계산기, 기록 백분위 비교와 비슷합니다.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;1,800&family=Gothic+A1:wght@500;700;800&family=IBM+Plex+Sans+KR:wght@400;600&display=swap" rel="stylesheet">
 <style>
 /* ROAD TO MARATHON 2027 포스터 톤: 종이색 바탕, 검정 굵은 기울임 글자, 빨강·주황 포인트 */
-:root{color-scheme:light;--bg:#f6f5f1;--paper:#fff;--sf:#ecebe6;--ln:#1a1a1a;--ln2:#d6d4cd;--ink:#1a1a1a;--mu:#5c5a55;--red:#d71920;--org:#f05a1a;--blue:#2a5caa;--yel:#f2c230;--warn:#b3261e}
+:root{color-scheme:only light;--bg:#f6f5f1;--paper:#fff;--sf:#ecebe6;--ln:#1a1a1a;--ln2:#d6d4cd;--ink:#1a1a1a;--mu:#5c5a55;--red:#d71920;--org:#f05a1a;--blue:#2a5caa;--yel:#f2c230;--warn:#b3261e}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);word-break:keep-all;overflow-wrap:anywhere;font:16px/1.6 "IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;letter-spacing:-.01em;overflow-x:clip}
 main{max-width:560px;margin:0 auto;padding:max(16px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) 0 max(16px,env(safe-area-inset-left))}
@@ -85,7 +86,8 @@ td:last-child{font-family:"Barlow Condensed",sans-serif;font-weight:700;font-siz
 .bib-num{font-family:"Barlow Condensed",sans-serif;font-style:italic;font-weight:800;font-size:clamp(84px,27vw,138px);line-height:.88;letter-spacing:-.02em;font-variant-numeric:tabular-nums;margin-top:4px!important}
 .bib-num small{font-family:"Gothic A1",sans-serif;font-style:normal;font-size:.22em;letter-spacing:-.02em;margin-left:6px;font-weight:800}
 .bib-of{font-size:14px;font-weight:700;opacity:.8;margin-top:6px!important}
-.bib-who{font-size:14px;opacity:.8;margin-top:18px!important}
+.bib-who{font-size:14px;margin-top:18px!important}
+.bib-who .nm{opacity:.8}
 .bib-who .chip{margin-left:6px;font-size:13px}
 .bib-tier{font-family:"Gothic A1",sans-serif;font-size:clamp(24px,7vw,30px);font-weight:800;letter-spacing:-.03em;line-height:1.2}
 .bib-desc{font-size:14px;opacity:.85;margin:4px auto 0!important;max-width:30em}
@@ -113,7 +115,9 @@ td:last-child{font-family:"Barlow Condensed",sans-serif;font-weight:700;font-siz
 .lb li{display:grid;grid-template-columns:5.2em 1px minmax(0,1fr) auto;gap:12px;align-items:center;padding:9px 4px;border-bottom:1px solid var(--ln);font-variant-numeric:tabular-nums}
 .lb li::before{content:"";grid-column:2;grid-row:1;height:22px;background:var(--ln)}
 .lb .r{grid-column:1;grid-row:1;font-family:"Barlow Condensed",sans-serif;font-weight:800;font-size:21px}
-.lb .n{grid-column:3;color:var(--mu);font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lb .n{grid-column:3;color:var(--mu);font-size:15px;display:flex;align-items:center;gap:6px}
+.lb .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lb .n .chip{flex:none;font-size:13px}
 .lb .t{grid-column:4;font-family:"Barlow Condensed",sans-serif;font-style:italic;font-weight:800;font-size:22px}
 .lb li.me .r,.lb li.me .t{color:var(--red)}
 .lb li.me .n{color:var(--ink)}
@@ -369,7 +373,7 @@ function render(r){
     : `<li><span class="r">${x.rank.toLocaleString()}</span><span class="n">${x.lbl}</span><span class="t">${fmt(x.t)}</span></li>`).join('')}</ol>
   <div class="lbhead" style="margin-top:18px"><b>이번 RM 하프 훈련</b><span>${rm ? `집계 ${rm.total}명${RM_AT ? ` · ${esc(RM_AT)} 갱신` : ''}` : '훈련 종료 후 집계 예정'}</span></div>
   ${rm ? `<p class="rmme">${rm.slowest ? '이 기록은 <b>전체 기록보다 느려요</b>' : `이 기록이라면 <b>${rm.rank}위</b> / ${rm.total}명`}</p>
-    <ol class="lb">${rm.xs.filter(x => x.r <= 10).map(x => `<li><span class="r">${x.r}</span><span class="n">${x.n ? esc(x.n) : '러너'}${x.c && CREW[x.c] !== undefined ? ` <i class="chip ${CREW[x.c]}">${esc(x.c)}</i>` : ''}</span><span class="t">${fmt(x.t)}</span></li>`).join('')}</ol>
+    <ol class="lb">${rm.xs.filter(x => x.r <= 10).map(x => `<li><span class="r">${x.r}</span><span class="n"><span class="nm">${x.n ? esc(x.n) : '러너'}</span>${x.c && Object.hasOwn(CREW, x.c) ? `<i class="chip ${CREW[x.c]}">${esc(x.c)}</i>` : ''}</span><span class="t">${fmt(x.t)}</span></li>`).join('')}</ol>
     <p class="note">입력한 기록을 확정 기록 명단에 넣어 본 순위예요. 닉네임은 공개에 동의한 분만 보여요.</p>`
     : `<p class="note">훈련이 끝나고 확정 기록이 모이면 여기에 이번 훈련 순위가 열려요.</p>`}
 
@@ -390,8 +394,8 @@ function render(r){
   <h2>이렇게 계산했어요</h2>
   <ul class="why">${r.why.map(x => `<li>${x}</li>`).join('')}</ul>
   <p class="note">오늘 하프 훈련 기록을 풀코스로 환산한 참고용 결과예요. 예상 순위는 2026 대회 기록표에 넣은 값이라 올해 참가자에 따라 달라져요. 훈련 강도, 장거리 적응, 날씨, 코스, 보급에 따라 실제 기록도 달라질 수 있어요. 무리한 페이스보다 안전한 완주를 먼저 생각하세요.</p>`;
-  $('nameOut').textContent = name;
-  if (cur.crew) { const c = document.createElement('span'); c.className = 'chip ' + (CREW[cur.crew] || ''); c.textContent = cur.crew; $('nameOut').append(c); }
+  const nm = document.createElement('span'); nm.className = 'nm'; nm.textContent = name; $('nameOut').append(nm);
+  if (cur.crew && Object.hasOwn(CREW, cur.crew)) { const c = document.createElement('span'); c.className = 'chip ' + CREW[cur.crew]; c.textContent = cur.crew; $('nameOut').append(c); }
   countUp($('bibN'), myRank, n => n.toLocaleString());
   tilt($('card'));
   $('cp').addEventListener('click', async () => {
