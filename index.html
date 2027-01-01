@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#f6f5f1">
 <meta name="color-scheme" content="only light">
 <title>대구마라톤 풀코스 예상 기록</title>
-<meta name="claude:search" content="하프마라톤 기록을 넣으면 풀코스 예상 기록을 계산하고, 지난 대회 실제 완주자 기록 분포와 세계 마라톤 백분위에 넣어 상위 몇 퍼센트·몇 등권인지 보여주는 휴대폰용 계산기입니다. 별명과 다음 목표, 구간표가 담긴 공유 카드를 만들어 줍니다. 마라톤 순위 계산기, 기록 백분위 비교와 비슷합니다.">
+<meta name="claude:search" content="하프마라톤 훈련 기록을 넣으면 풀코스 예상 기록을 계산하고, 지난 대회 완주자 기록 분포에 넣어 순위와 상위 퍼센트를 보여주는 휴대폰용 계산기입니다. 예상 기록에 따라 루키부터 다이아몬드까지 색이 다른 티어 배번 카드가 나오고, 대회·훈련·크루 랭킹 리더보드와 시상대가 있습니다. 마라톤 순위 계산기, 레이스 랭킹 보드와 비슷합니다.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;1,800&family=Gothic+A1:wght@500;700;800&family=IBM+Plex+Sans+KR:wght@400;600&display=swap" rel="stylesheet">
 <style>
@@ -71,17 +71,23 @@ td:last-child{font-family:"Barlow Condensed",sans-serif;font-weight:700;font-siz
 /* 배번표 결과 카드 */
 .bib{--rx:0deg;--ry:0deg;--mx:50%;--my:0%;position:relative;border-radius:6px;padding:0 20px;color:#1a1a1a;background:var(--mat);box-shadow:0 18px 36px -18px rgba(0,0,0,.5),0 2px 4px rgba(0,0,0,.08);transform:perspective(900px) rotateX(var(--rx)) rotateY(var(--ry));transition:transform .15s ease-out;overflow:hidden;touch-action:pan-y;text-align:center}
 .bib::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at var(--mx) var(--my),rgba(255,255,255,.55),transparent 42%);mix-blend-mode:soft-light;z-index:1}
-.m-paper{--mat:#fff;outline:1px solid #c9c7c0}
-.m-bronze{--mat:linear-gradient(150deg,#f6e1cf 0%,#cf9467 48%,#ecc9a9 100%)}
-.m-silver{--mat:linear-gradient(150deg,#f7f8fa 0%,#c4c9d1 50%,#eef0f3 100%)}
-.m-gold{--mat:linear-gradient(150deg,#fcefc2 0%,#d8a738 50%,#f5da88 100%)}
-.m-holo{--mat:linear-gradient(150deg,#1f1f1f,#000 60%,#1f1f1f);color:#fff}
-.m-holo::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.32;background:linear-gradient(115deg,#ff5f6d,#ffc371,#47e5bc,#2997ff,#c86dd7,#ff5f6d);background-size:200% 200%;background-position:var(--mx) var(--my);mix-blend-mode:screen}
+.m-rookie{--mat:#fff;outline:1px solid #c9c7c0}
+.m-bronze{--mat:linear-gradient(150deg,#f1c7a4 0%,#b86f3c 50%,#e4ac83 100%)}
+.m-silver{--mat:linear-gradient(150deg,#fbfbfc 0%,#b9bec6 50%,#eceef1 100%)}
+.m-gold{--mat:linear-gradient(150deg,#fff0b8 0%,#e0aa2e 50%,#f8d978 100%)}
+.m-plat{--mat:linear-gradient(150deg,#effafb 0%,#8ec5cf 50%,#dff1f4 100%)}
+.m-diamond{--mat:linear-gradient(150deg,#1f1f1f,#000 60%,#1f1f1f);color:#fff}
+.m-diamond::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.32;background:linear-gradient(115deg,#ff5f6d,#ffc371,#47e5bc,#2997ff,#c86dd7,#ff5f6d);background-size:200% 200%;background-position:var(--mx) var(--my);mix-blend-mode:screen}
+/* 티어 배지 */
+.tb{display:inline-block;font-family:"Barlow Condensed",sans-serif;font-style:italic;font-weight:800;font-size:17px;letter-spacing:.04em;line-height:1;padding:6px 16px 5px;clip-path:polygon(6% 0,100% 0,94% 100%,0 100%)}
+.t-rookie{--tb:#1a1a1a;--tc:#fff}.t-bronze{--tb:#8a4a1c;--tc:#fff}.t-silver{--tb:#c3c8cf;--tc:#1a1a1a}
+.t-gold{--tb:#e6b53a;--tc:#1a1a1a}.t-plat{--tb:#9fd2dc;--tc:#1a1a1a}.t-diamond{--tb:linear-gradient(90deg,#ff5f6d,#ffc371,#47e5bc,#2997ff,#c86dd7);--tc:#1a1a1a}
+.tb,.ladder li.on{background:var(--tb);color:var(--tc)}
+.tierb{margin-top:14px!important;z-index:2}
 .pin{position:absolute;width:11px;height:11px;border-radius:50%;background:var(--bg);box-shadow:inset 0 1px 2px rgba(0,0,0,.45);z-index:3}
 .p1{top:12px;left:12px}.p2{top:12px;right:12px}.p3{bottom:12px;left:12px}.p4{bottom:12px;right:12px}
 .bib p{margin:0;position:relative}
 .bib-head{z-index:2;margin:0 -20px!important;background:#b3141a;color:#fff;padding:9px 32px 7px;font-family:"Barlow Condensed",sans-serif;font-style:italic;font-weight:800;font-size:19px;letter-spacing:.01em;display:flex;justify-content:space-between}
-.m-holo .bib-head{background:#b3141a}
 .bib-lbl{font-size:13px;font-weight:700;opacity:.75;margin-top:16px!important}
 .bib-num{font-family:"Barlow Condensed",sans-serif;font-style:italic;font-weight:800;font-size:clamp(84px,27vw,138px);line-height:.88;letter-spacing:-.02em;font-variant-numeric:tabular-nums;margin-top:4px!important}
 .bib-num small{font-family:"Gothic A1",sans-serif;font-style:normal;font-size:.22em;letter-spacing:-.02em;margin-left:6px;font-weight:800}
@@ -124,6 +130,31 @@ td:last-child{font-family:"Barlow Condensed",sans-serif;font-weight:700;font-siz
 .lb li.me .n{color:var(--ink)}
 .lb li.me .n b{font-size:14px}
 .rmme{font-size:16px;margin:4px 0 8px}
+/* 내 순위 패널·탭·시상대 */
+.myrank{background:var(--paper);border:2px solid var(--ln);padding:14px 16px 12px}
+.mr-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.mr-lbl{font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:15px;color:var(--mu)}
+.mr-num{margin:6px 0 4px;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.mr-num .en{font-size:clamp(48px,14vw,64px);line-height:.9;color:var(--red)}
+.mr-num small{font-size:13px;color:var(--mu)}
+.ladder{list-style:none;margin:10px 0 8px;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:3px}
+.ladder li{font-family:"Barlow Condensed",sans-serif;font-style:italic;font-weight:800;font-size:11px;text-align:center;padding:5px 0 4px;background:var(--sf);color:#7a7870;clip-path:polygon(8% 0,100% 0,92% 100%,0 100%);overflow:hidden;white-space:nowrap}
+.ladder li.on{font-size:12px}
+.mr-next{font-size:14px;margin:4px 0 0}
+.mr-next b{color:var(--red)}
+.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:14px 0 10px;border:2px solid var(--ln)}
+.tabs button{min-height:44px;border-radius:0;background:var(--paper);color:var(--ink);font-size:15px;font-family:"Gothic A1",sans-serif;font-weight:800}
+.tabs button+button{border-left:2px solid var(--ln)}
+.tabs button[aria-selected=true]{background:var(--ink);color:#fff}
+.podium{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;align-items:end;margin:6px 0 10px}
+.pd{display:flex;flex-direction:column;align-items:center;gap:3px;text-align:center}
+.pd .pn{font-weight:700;font-size:14px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pd .chip{font-size:12px}
+.pd .pt{font-family:"Barlow Condensed",sans-serif;font-style:italic;font-weight:800;font-size:19px}
+.pd b{display:flex;align-items:flex-start;justify-content:center;width:100%;color:#fff;font-size:30px;padding-top:4px;background:var(--ink)}
+.pd1 b{height:86px;background:var(--red)}.pd2 b{height:62px}.pd3 b{height:46px;background:#5c5a55}
+.lb li.me .n .nm{color:var(--ink)}
+
 /* 분석 중 */
 .calc{padding:36px 8px;text-align:center}
 .calc p{margin:0;font-weight:700}
@@ -281,7 +312,17 @@ const RM_AT = ''; // 최종 갱신 시각, 예: '1월 2일 11:00'
 const esc = x => String(x).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const still = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 // 예상 기록(보통)에 따라 배번표 재질
-const MAT = T => T < sec('3:00:00') ? ['holo', '블랙 홀로'] : T < sec('3:30:00') ? ['gold', '골드'] : T < sec('4:00:00') ? ['silver', '실버'] : T < sec('4:30:00') ? ['bronze', '브론즈'] : ['paper', '페이퍼'];
+// 티어 (보통 기준 예상 풀코스): [이 기록보다 빠르면, 클래스, 영문, 한글]
+const CLS = [[sec('3:00:00'), 'diamond', 'DIAMOND', '다이아몬드'], [sec('3:30:00'), 'plat', 'PLATINUM', '플래티넘'], [sec('4:00:00'), 'gold', 'GOLD', '골드'],
+  [sec('4:30:00'), 'silver', 'SILVER', '실버'], [sec('5:00:00'), 'bronze', 'BRONZE', '브론즈'], [Infinity, 'rookie', 'ROOKIE', '루키']];
+const crewChip = c => c && Object.hasOwn(CREW, c) ? `<i class="chip ${CREW[c]}">${esc(c)}</i>` : '';
+// 크루 랭킹: 크루별 상위 5명 평균 하프 기록
+function crewRank(xs){
+  const by = {};
+  xs.forEach(x => { if (Object.hasOwn(CREW, x.c)) (by[x.c] ||= []).push(x.t); });
+  return Object.entries(by).map(([c, ts]) => { const top = ts.sort((a, b) => a - b).slice(0, 5); return { c, n: ts.length, best: top[0], avg: Math.round(top.reduce((a, b) => a + b, 0) / top.length), k: top.length }; })
+    .sort((a, b) => a.avg - b.avg);
+}
 const rankNum = d => Math.round(d.p / 100 * DG.n); // 기준 줄과 같은 정밀도 (under는 10%, over는 90% 경계)
 
 // 숫자 올라가기 (동작 줄이기 설정이면 바로 표시)
@@ -319,7 +360,8 @@ function render(r){
   const w = pct(T, RRP, RR);
   const wTxt = w.under ? '상위 1% 안' : w.over ? '완주 도전' : `상위 ${Math.round(w.p)}%`;
   const tier = TIERS.find(x => T < x[0]);
-  const mat = MAT(T);
+  const ci = CLS.findIndex(x => T < x[0]), mat = CLS[ci], nxt = ci > 0 ? CLS[ci - 1] : null;
+  const nxtHalf = nxt ? cur.t - needHalf(nxt[0], 1.10) : 0; // 다음 티어까지 하프에서 줄일 시간
   let g = cur.goal ? GOALS.find(x => x[1] === cur.goal) : [...GOALS].reverse().find(x => x[1] <= T);
   const auto = !cur.goal && !!g;
   const v = g ? verdict(r.times, g[1], cur.t) : null;
@@ -338,11 +380,14 @@ function render(r){
   const meRow = { rank: myRank, t: T, me: true };
   const lb = [...lbRows, meRow].sort((a, b2) => a.t - b2.t || (a.me ? 1 : -1));
   const rm = rmRank(cur.t);
+  const cr = rm ? crewRank(rm.xs) : [];
+  const upRow = DGP.map((p2, i) => ({ rank: Math.round(p2 / 100 * DG.n), t: sec(DG.t[i]), lbl: p2 === 50 ? '딱 절반' : `상위 ${p2}%` })).reverse().find(x => x.t < T); // 나보다 빠른 기준(상위 10~90%) 중 가장 가까운 것
   const rows = [5,10,15,20,HALF,25,30,35,40,FULL].map(x => `<tr><td>${x === HALF ? '하프' : x === FULL ? '완주' : x + 'km'}</td><td>${fmt(T * x / FULL)}</td></tr>`).join('');
   out.innerHTML = `
-  <div class="bibwrap"><div class="bib m-${mat[0]}" id="card">
+  <div class="bibwrap"><div class="bib m-${mat[1]}" id="card">
     <i class="pin p1"></i><i class="pin p2"></i><i class="pin p3"></i><i class="pin p4"></i>
     <p class="bib-head"><span>ROAD TO MARATHON 2027</span><span>WEEK 01</span></p>
+    <p class="tierb"><span class="tb t-${mat[1]}">${mat[2]} TIER</span></p>
     <p class="bib-lbl">2026 기록표 기준 순위</p>
     <p class="bib-num"><span id="bibN">0</span><small>${rankLbl}</small></p>
     <p class="bib-of">2026 완주자 ${DG.n.toLocaleString()}명 중 · ${rk.txt[0]}</p>
@@ -363,21 +408,45 @@ function render(r){
       ${gr && !gr.d.over ? `<p class="gr">${g[0]} 커트라인 기록이면 2026 기록표 ${gr.txt[0]} (${rankNum(gr.d).toLocaleString()}위${gr.d.under ? ' 안' : ''})</p>` : ''}`
       : `<b class="v-head">더 올라갈 목표가 없어요</b><p>남은 건 내 최고 기록을 깨는 것뿐이에요.</p>`}
       <p class="rx"><b>지금 필요한 것</b> ${rx}</p>
-      <p class="src">${mat[1]} 배번(예상 기록 기준) · 세계 마라톤 기록 중 ${wTxt} (RunRepeat) · 참고용 추정: 훈련 기록을 리겔 공식으로 환산해 2026 대구마라톤 기록표(immarathon)에 넣은 값</p>
+      <p class="src">${mat[3]} 티어(보통 기준 예상 풀코스) · 세계 마라톤 기록 중 ${wTxt} (RunRepeat) · 참고용 추정: 훈련 기록을 리겔 공식으로 환산해 2026 대구마라톤 기록표(immarathon)에 넣은 값</p>
     </div>
   </div></div>
   <p class="note" style="text-align:center">${still() ? '' : '배번을 손가락으로 움직여 보세요. '}화면을 캡처해서 단톡방에 올려 주세요.</p>
 
   <h2>리더보드</h2>
-  <div class="lbhead"><b>2026 기록표 기준</b><span>완주자 ${DG.n.toLocaleString()}명 · 2027은 코스가 바뀌어 참고용</span></div>
-  <ol class="lb">${lb.map(x => x.me
-    ? `<li class="me"><span class="r">${x.rank.toLocaleString()}${rankLbl === '위' ? '' : rankLbl.slice(1)}</span><span class="n"><b>나</b></span><span class="t">${fmt(x.t)}</span></li>`
-    : `<li><span class="r">${x.rank.toLocaleString()}</span><span class="n">${x.lbl}</span><span class="t">${fmt(x.t)}</span></li>`).join('')}</ol>
-  <div class="lbhead" style="margin-top:18px"><b>이번 RM 하프 훈련</b><span>${rm ? `집계 ${rm.total}명${RM_AT ? ` · ${esc(RM_AT)} 갱신` : ''}` : '훈련 종료 후 집계 예정'}</span></div>
-  ${rm ? `<p class="rmme">${rm.slowest ? '이 기록은 <b>전체 기록보다 느려요</b>' : `이 기록이라면 <b>${rm.rank}위</b> / ${rm.total}명`}</p>
-    <ol class="lb">${rm.xs.filter(x => x.r <= 10).map(x => `<li><span class="r">${x.r}</span><span class="n"><span class="nm">${x.n ? esc(x.n) : '러너'}</span>${x.c && Object.hasOwn(CREW, x.c) ? `<i class="chip ${CREW[x.c]}">${esc(x.c)}</i>` : ''}</span><span class="t">${fmt(x.t)}</span></li>`).join('')}</ol>
-    <p class="note">입력한 기록을 확정 기록 명단에 넣어 본 순위예요. 닉네임은 공개에 동의한 분만 보여요.</p>`
-    : `<p class="note">훈련이 끝나고 확정 기록이 모이면 여기에 이번 훈련 순위가 열려요.</p>`}
+  <div class="myrank">
+    <div class="mr-top"><span class="tb t-${mat[1]}">${mat[2]}</span><span class="mr-lbl">MY RANK</span>${crewChip(cur.crew)}</div>
+    <p class="mr-num"><span class="en">#${myRank.toLocaleString()}</span><small>${rankLbl === '위' ? '' : rankLbl.slice(1)} / ${DG.n.toLocaleString()} · 2026 기록표</small></p>
+    <ol class="ladder">${[...CLS].reverse().map(x => `<li class="${x[1] === mat[1] ? 'on t-' + x[1] : ''}">${x[2]}</li>`).join('')}</ol>
+    <p class="mr-next">${nxt ? `다음 티어 <b>${nxt[2]}</b>까지 풀코스 <b>${gap(T - nxt[0] + 1)}</b> · 하프로는 <b>${gap(nxtHalf)}</b>` : '최고 티어예요. 남은 건 내 기록뿐이에요.'}</p>
+    ${upRow ? `<p class="mr-next">바로 위 <b>${upRow.lbl} (${upRow.rank.toLocaleString()}위)</b>까지 풀코스 <b>${gap(T - upRow.t)}</b></p>` : ''}
+  </div>
+  <div class="tabs" role="tablist">
+    <button type="button" role="tab" data-tab="race">대회 랭킹</button>
+    <button type="button" role="tab" data-tab="rm">훈련 랭킹</button>
+    <button type="button" role="tab" data-tab="crew">크루 랭킹</button>
+  </div>
+  <div class="tp" data-p="race" role="tabpanel">
+    <div class="lbhead"><b>2026 기록표 기준</b><span>완주자 ${DG.n.toLocaleString()}명 · 2027은 코스가 바뀌어 참고용</span></div>
+    <ol class="lb">${lb.map(x => x.me
+      ? `<li class="me"><span class="r">${x.rank.toLocaleString()}${rankLbl === '위' ? '' : rankLbl.slice(1)}</span><span class="n"><b class="nm">${cur.nick ? esc(cur.nick) : '나'}</b>${crewChip(cur.crew)}</span><span class="t">${fmt(x.t)}</span></li>`
+      : `<li><span class="r">${x.rank.toLocaleString()}</span><span class="n">${x.lbl}</span><span class="t">${fmt(x.t)}</span></li>`).join('')}</ol>
+  </div>
+  <div class="tp" data-p="rm" role="tabpanel">
+    <div class="lbhead"><b>RM 하프 훈련 · WEEK 01</b><span>${rm ? `집계 ${rm.total}명${RM_AT ? ` · ${esc(RM_AT)} 갱신` : ''}` : '훈련 종료 후 집계 예정'}</span></div>
+    <div class="podium">${[1, 0, 2].map(i => { const x = rm?.xs[i]; return `<div class="pd pd${i + 1}"><span class="pn">${x ? (x.n ? esc(x.n) : '러너') : '?'}</span>${x ? crewChip(x.c) : ''}<span class="pt">${x ? fmt(x.t) : '-:--:--'}</span><b class="en">${x ? x.r : i + 1}</b></div>`; }).join('')}</div>
+    ${rm ? `<p class="rmme">${rm.slowest ? '이 기록은 <b>집계 기록보다 느려요</b>' : `이 기록이라면 <b>${rm.rank}위</b> / ${rm.total}명`}</p>
+      <ol class="lb">${rm.xs.filter(x => x.r <= 10 && x.r > 3).map(x => `<li><span class="r">${x.r}</span><span class="n"><span class="nm">${x.n ? esc(x.n) : '러너'}</span>${crewChip(x.c)}</span><span class="t">${fmt(x.t)}</span></li>`).join('')}</ol>
+      <p class="note">입력한 기록을 확정 기록 명단에 넣어 본 순위예요. 닉네임은 공개에 동의한 분만 보여요.</p>`
+      : `<p class="note">훈련이 끝나고 확정 기록이 모이면 시상대와 순위가 열려요.</p>`}
+  </div>
+  <div class="tp" data-p="crew" role="tabpanel">
+    <div class="lbhead"><b>크루 대항</b><span>크루별 상위 5명 평균 하프 기록</span></div>
+    ${cr.length ? `<ol class="lb">${cr.map((x, i) => `<li class="${x.c === cur.crew ? 'me' : ''}"><span class="r">${i + 1}</span><span class="n">${crewChip(x.c)}<span class="nm">${x.n}명</span></span><span class="t">${fmt(x.avg)}</span></li>`).join('')}</ol>
+      <p class="note">DRC·FRC·UCON·K-RUNNER 합동 훈련 기록이에요. 5명이 안 되는 크루는 있는 인원으로 평균을 냈어요.</p>`
+      : `<ol class="lb">${Object.keys(CREW).map(c => `<li><span class="r">-</span><span class="n">${crewChip(c)}</span><span class="t">-:--:--</span></li>`).join('')}</ol>
+      <p class="note">훈련이 끝나고 확정 기록이 모이면 크루 순위가 열려요.</p>`}
+  </div>
 
   <h2>컨디션별 예상</h2>
   <div class="rng">
@@ -398,10 +467,14 @@ function render(r){
   <p class="note">오늘 하프 훈련 기록을 풀코스로 환산한 참고용 결과예요. 순위는 2026 대회(대구스타디움 코스) 기록표에 넣은 값이라 올해 코스와 참가자에 따라 달라져요. 훈련 강도, 장거리 적응, 날씨, 코스, 보급에 따라 실제 기록도 달라질 수 있어요. 무리한 페이스보다 안전한 완주를 먼저 생각하세요.</p>`;
   const nm = document.createElement('span'); nm.className = 'nm'; nm.textContent = name; $('nameOut').append(nm);
   if (cur.crew && Object.hasOwn(CREW, cur.crew)) { const c = document.createElement('span'); c.className = 'chip ' + CREW[cur.crew]; c.textContent = cur.crew; $('nameOut').append(c); }
+  const tabs = [...out.querySelectorAll('[role=tab]')], panels = [...out.querySelectorAll('.tp')];
+  const show = k => { tabs.forEach(t => { const on = t.dataset.tab === k; t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1; }); panels.forEach(p => { p.hidden = p.dataset.p !== k; }); };
+  tabs.forEach(t => t.addEventListener('click', () => show(t.dataset.tab)));
+  show(rm ? 'rm' : 'race');
   countUp($('bibN'), myRank, n => n.toLocaleString());
   tilt($('card'));
   $('cp').addEventListener('click', async () => {
-    const lines = [`[ROAD TO MARATHON 2027 · WEEK 01 HALF RACE]`, `${name}${cur.crew ? ` (${cur.crew})` : ''} "${tier[1]}"`, `하프 ${fmt(cur.t)} → 풀코스 예상 ${fmt(T)} (보통 기준)`, `2026 기록표 기준 약 ${myRank.toLocaleString()}${rankLbl} / ${DG.n.toLocaleString()}명 (${rk.txt[0]}, 2027은 코스 변경으로 달라질 수 있음)`];
+    const lines = [`[ROAD TO MARATHON 2027 · WEEK 01 HALF RACE]`, `${name}${cur.crew ? ` (${cur.crew})` : ''} "${tier[1]}" · ${mat[2]} TIER`, `하프 ${fmt(cur.t)} → 풀코스 예상 ${fmt(T)} (보통 기준)`, `2026 기록표 기준 약 ${myRank.toLocaleString()}${rankLbl} / ${DG.n.toLocaleString()}명 (${rk.txt[0]}, 2027은 코스 변경으로 달라질 수 있음)`];
     if (rm) lines.push(rm.slowest ? '이번 RM 하프 훈련 집계 기록보다 느림' : `이번 RM 하프 훈련 기록표에 넣으면 ${rm.rank}위 / ${rm.total}명`);
     if (v) lines.push(`${auto ? '다음 단계 ' : '목표 '}${g[0]}: ${v.head} (5단계 중 ${v.lv})`, v.body);
     lines.push(`지금 필요한 것: ${rx}`);
