@@ -139,7 +139,7 @@ td:last-child{font-family:"Barlow Condensed",sans-serif;font-weight:700;font-siz
 .mr-num small{font-size:13px;color:var(--mu)}
 .ladder{list-style:none;margin:10px 0 8px;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:3px}
 .ladder li{font-family:"Barlow Condensed",sans-serif;font-style:italic;font-weight:800;font-size:11px;text-align:center;padding:5px 0 4px;background:var(--sf);color:#4a4843;clip-path:polygon(8% 0,100% 0,92% 100%,0 100%);overflow:hidden;white-space:nowrap}
-@media(max-width:374px){.ladder{grid-template-columns:repeat(3,minmax(0,1fr))}.tabs button{font-size:13px;padding:0 4px}}
+@media(max-width:374px){.ladder{grid-template-columns:repeat(3,minmax(0,1fr))}.tabs[role=tablist] button{font-size:13px;padding:0 4px}}
 .ladder li.on{font-size:12px}
 .mr-next{font-size:14px;margin:4px 0 0}
 .mr-next b{color:var(--red)}
@@ -155,6 +155,9 @@ td:last-child{font-family:"Barlow Condensed",sans-serif;font-weight:700;font-siz
 .pd b{display:flex;align-items:flex-start;justify-content:center;width:100%;color:#fff;font-size:30px;padding-top:4px;background:var(--ink)}
 .pd1 b{height:86px;background:var(--red)}.pd2 b{height:62px}.pd3 b{height:46px;background:#5c5a55}
 .lb li.me .n .nm{color:var(--ink)}
+.lb.crl li{grid-template-columns:2.2em 1px minmax(0,1fr) auto}
+.lb.crl .n{flex-direction:column;align-items:flex-start;gap:2px}
+.lb.crl .nm{font-size:13px}
 
 /* 분석 중 */
 .calc{padding:36px 8px;text-align:center}
@@ -444,9 +447,9 @@ function render(r){
   </div>
   <div class="tp" data-p="crew" role="tabpanel" id="tp-crew" aria-labelledby="tab-crew">
     <div class="lbhead"><b>크루 대항</b><span>크루별 상위 최대 5명 평균 하프(평균 인원/참가 인원) · 참여 인원이 달라 참고용</span></div>
-    ${cr.length ? `<ol class="lb">${cr.map(x => `<li class="${x.c === cur.crew ? 'me' : ''}"><span class="r">${x.r}</span><span class="n">${crewChip(x.c)}<span class="nm">${x.k}/${x.n}명</span></span><span class="t">${fmt(x.avg)}</span></li>`).join('')}</ol>
+    ${cr.length ? `<ol class="lb crl">${cr.map(x => `<li class="${x.c === cur.crew ? 'me' : ''}"><span class="r">${x.r}</span><span class="n">${crewChip(x.c)}<span class="nm">${x.k}/${x.n}명</span></span><span class="t">${fmt(x.avg)}</span></li>`).join('')}</ol>
       <p class="note">DRC·FRC·UCON·K-RUNNER 합동 훈련 기록이에요. 5명이 안 되는 크루는 있는 인원으로 평균을 냈어요.</p>`
-      : `<ol class="lb">${Object.keys(CREW).map(c => `<li><span class="r">-</span><span class="n">${crewChip(c)}</span><span class="t">-:--:--</span></li>`).join('')}</ol>
+      : `<ol class="lb crl">${Object.keys(CREW).map(c => `<li><span class="r">-</span><span class="n">${crewChip(c)}</span><span class="t">-:--:--</span></li>`).join('')}</ol>
       <p class="note">${rm ? '크루 정보가 있는 기록이 없어 크루 순위를 집계하지 못했어요.' : '훈련이 끝나고 확정 기록이 모이면 크루 순위가 열려요.'}</p>`}
   </div>
 
