@@ -6,6 +6,16 @@
 <meta name="theme-color" content="#f6f5f1">
 <meta name="color-scheme" content="only light">
 <title>대구마라톤 풀코스 예상 기록</title>
+<meta name="description" content="하프 기록을 넣으면 대구마라톤 풀코스 예상 기록·순위·티어와 훈련 리더보드를 보여줘요.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ROAD TO MARATHON 2027">
+<meta property="og:title" content="ROAD TO MARATHON 2027 · 하프 훈련 리더보드">
+<meta property="og:description" content="내 하프 기록으로 보는 대구마라톤 풀코스 예상 순위·티어, 훈련·크루 랭킹">
+<meta property="og:url" content="https://yeonghan1140-oss.github.io/daegu-rm/">
+<meta property="og:image" content="https://yeonghan1140-oss.github.io/daegu-rm/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="claude:search" content="하프마라톤 훈련 기록을 넣으면 풀코스 예상 기록을 계산하고, 지난 대회 완주자 기록 분포에 넣어 순위와 상위 퍼센트를 보여주는 휴대폰용 계산기입니다. 예상 기록에 따라 루키부터 다이아몬드까지 색이 다른 티어 배번 카드가 나오고, 대회·훈련·크루 랭킹 리더보드와 시상대가 있습니다. 마라톤 순위 계산기, 레이스 랭킹 보드와 비슷합니다.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;1,800&family=Gothic+A1:wght@500;700;800&family=IBM+Plex+Sans+KR:wght@400;600&display=swap" rel="stylesheet">
@@ -452,19 +462,19 @@ function render(r){
       <p class="note">${SHEET_URL ? '리더보드에 올라온 기록 기준 순위예요. 아직 안 올렸다면 내 기록을 넣어 본 순위예요. 다른 사람 기록은 순위 새로고침을 누르면 보여요.' : '입력한 기록을 확정 기록 명단에 넣어 본 순위예요.'} 이름은 공개를 고른 분만 보여요.</p>`
       : `<p class="note">${SHEET_URL ? (live === 'fail' ? '리더보드를 불러오지 못했어요. 잠시 뒤 새로고침해 주세요.' : '아직 올라온 기록이 없어요. 첫 번째로 올려 보세요.') : '훈련이 끝나고 확정 기록이 모이면 시상대와 순위가 열려요.'}</p>`}
     ${SHEET_URL ? `<div class="up">
-      <label class="ck"><input type="checkbox" id="upPub" ${pubPick && cur.nick ? 'checked' : ''} ${cur.nick ? '' : 'disabled'}> 이름 공개${cur.nick ? ` (${esc(cur.nick)})` : ' (위에 이름을 넣으면 고를 수 있어요)'}</label>
-      <button class="pri" type="button" id="upBtn" ${upBusy ? 'disabled' : ''}>${upBusy ? '올리는 중…' : upCur === cur ? '다시 올리기(내 기록 바꾸기)' : '내 하프 기록 리더보드에 올리기'}</button>
+      <label class="ck"><input type="checkbox" id="upPub" ${pubPick && pubFor === cur.nick && cur.nick ? 'checked' : ''} ${cur.nick ? '' : 'disabled'}> 이름 공개${cur.nick ? ` (${esc(cur.nick)})` : ' (위에 이름을 넣으면 고를 수 있어요)'}</label>
+      <button class="pri" type="button" id="upBtn" ${upBusy === cur ? 'disabled' : ''}>${upBusy === cur ? '올리는 중…' : upCur === cur ? '다시 올리기(내 기록 바꾸기)' : '내 하프 기록 리더보드에 올리기'}</button>
       <button class="sec" type="button" id="upRe">순위 새로고침</button>
       <p class="note" id="upMsg" role="status">${esc(upNote)}</p>
       <p class="note">저장되는 것: 하프 기록·크루·공개를 고른 이름, 그리고 다시 올릴 때 내 기록을 찾기 위한 무작위 번호(이 휴대폰에 보관). 심박·나이는 올라가지 않아요. 이름을 공개하지 않으면 러너로 보여요.</p>
     </div>` : ''}
   </div>
   <div class="tp" data-p="crew" role="tabpanel" id="tp-crew" aria-labelledby="tab-crew">
-    <div class="lbhead"><b>크루 대항</b><span>크루별 상위 최대 5명 평균 하프(평균 인원/참가 인원) · 참여 인원이 달라 참고용</span></div>
+    <div class="lbhead"><b>크루 대항</b><span>크루별 상위 최대 5명 평균 하프(평균 인원/참가 인원) · 참여 인원이 달라 참고용${SHEET_URL && RM_AT ? ` · ${esc(RM_AT)} 조회` : ''}${SHEET_URL && live === 'fail' ? ' · 새로 못 불러와 이전 순위' : ''}</span></div>
     ${cr.length ? `<ol class="lb crl">${cr.map(x => `<li class="${x.c === cur.crew ? 'me' : ''}"><span class="r">${x.r}</span><span class="n">${crewChip(x.c)}<span class="nm">${x.k}/${x.n}명</span></span><span class="t">${fmt(x.avg)}</span></li>`).join('')}</ol>
       <p class="note">DRC·FRC·UCON·K-RUNNER 합동 훈련 기록이에요. 5명이 안 되는 크루는 있는 인원으로 평균을 냈어요.</p>`
       : `<ol class="lb crl">${Object.keys(CREW).map(c => `<li><span class="r">-</span><span class="n">${crewChip(c)}</span><span class="t">-:--:--</span></li>`).join('')}</ol>
-      <p class="note">${rm ? '크루 정보가 있는 기록이 없어 크루 순위를 집계하지 못했어요.' : '훈련이 끝나고 확정 기록이 모이면 크루 순위가 열려요.'}</p>`}
+      <p class="note">${rm ? '크루 정보가 있는 기록이 없어 크루 순위를 집계하지 못했어요.' : SHEET_URL ? (live === 'fail' ? '리더보드를 불러오지 못했어요. 훈련 랭킹 탭에서 순위 새로고침을 눌러 주세요.' : '크루 정보가 있는 기록이 올라오면 크루 순위가 열려요.') : '훈련이 끝나고 확정 기록이 모이면 크루 순위가 열려요.'}</p>`}
   </div>
 
   <h2>컨디션별 예상</h2>
@@ -500,7 +510,7 @@ function render(r){
   tilt($('card'));
   $('cp').addEventListener('click', async () => {
     const lines = [`[ROAD TO MARATHON 2027 · WEEK 01 HALF RACE]`, `${name}${cur.crew ? ` (${cur.crew})` : ''} "${tier[1]}" · ${mat[2]} TIER`, `하프 ${fmt(cur.t)} → 풀코스 예상 ${fmt(T)} (보통 기준)`, `2026 기록표 기준 약 ${myRank.toLocaleString()}${rankLbl} / ${DG.n.toLocaleString()}명 (${rk.txt[0]}, 2027은 코스 변경으로 달라질 수 있음)`];
-    if (rm) lines.push(rm.slowest ? '이번 RM 하프 훈련 집계 기록보다 느림' : `이번 RM 하프 훈련 기록표에 넣으면 ${rm.rank}위 / ${rm.total}명`);
+    if (rm) lines.push(rm.slowest ? '이번 RM 하프 훈련 집계 기록보다 느림' : `이번 RM 하프 훈련 기록표에 넣으면 ${rm.rank}위 / ${rm.total}명${SHEET_URL && RM_AT ? ` (${RM_AT} 조회${live === 'fail' ? ', 최신 아님' : ''})` : ''}`);
     if (v) lines.push(`${auto ? '다음 단계 ' : '목표 '}${g[0]}: ${v.head} (5단계 중 ${v.lv})`, v.body);
     lines.push(`지금 필요한 것: ${rx}`);
     const txt = lines.join('\n');
@@ -510,8 +520,8 @@ function render(r){
     note.textContent = ok ? '복사했어요. 단톡방에 붙여 넣으세요.' : '복사가 막혔어요. 아래 글을 길게 눌러 복사하세요:\n' + txt;
   });
   if (SHEET_URL) {
-    $('upPub').addEventListener('change', e => { pubPick = e.target.checked; });
-    $('upRe').addEventListener('click', async () => { upNote = '불러오는 중…'; $('upMsg').textContent = upNote; const ok = await loadBoard(); upNote = ok ? '최신 순위를 불러왔어요.' : '불러오지 못했어요. 잠시 뒤 다시 눌러 주세요.'; rerender(); });
+    $('upPub').addEventListener('change', e => { pubPick = e.target.checked; pubFor = cur.nick; });
+    $('upRe').addEventListener('click', async () => { upNote = '불러오는 중…'; $('upMsg').textContent = upNote; const res = await loadBoard(); if (res === 'stale') return; upNote = res === 'ok' ? '최신 순위를 불러왔어요.' : '불러오지 못했어요. 잠시 뒤 다시 눌러 주세요.'; rerender(); });
     $('upBtn').addEventListener('click', upload);
   }
   out.hidden = false;
@@ -519,7 +529,7 @@ function render(r){
 }
 
 // ── 구글 시트 리더보드 ──
-let lastR = null, upCur = null, upBusy = false, pubPick = false, upNote = '', memId = '', idSaved = true;
+let lastR = null, upCur = null, upBusy = null, pubPick = false, pubFor = null, upNote = '', memId = '', idSaved = true;
 function devId(){ // 같은 휴대폰에서 다시 올리면 덮어쓰기 위한 무작위 번호(이름·기기 정보 아님)
   if (memId) return memId;
   let id = ''; try { id = localStorage.getItem('rm-id') || ''; } catch {}
@@ -537,11 +547,11 @@ async function loadBoard(){ // 늦게 온 옛 응답은 버린다
     const res = await fetch(`${SHEET_URL}?wk=${WEEK}&_=${Date.now()}`);
     const j = await res.json();
     if (!j.ok || !Array.isArray(j.rows)) throw 0;
-    if (my !== boardSeq) return true;
+    if (my !== boardSeq) return 'stale';
     RM = j.rows.filter(x => Array.isArray(x) && Number(x[1]) >= 3600 && Number(x[1]) <= 14400).map(x => [String(x[0] || '').slice(0, 10), fmt(Number(x[1])), String(x[2] || '')]);
     const d = new Date(); RM_AT = `${d.getHours()}:${String(d.getMinutes()).padStart(2, '0')}`;
-    live = 'ok'; return true;
-  } catch { if (my === boardSeq) live = 'fail'; return false; }
+    live = 'ok'; return 'ok';
+  } catch { if (my !== boardSeq) return 'stale'; live = 'fail'; return 'fail'; }
 }
 function rerender(){ // 결과 화면을 다시 그리되 보던 탭·위치는 지킨다
   if (!lastR || !cur || $('out').hidden) return;
@@ -553,26 +563,25 @@ function rerender(){ // 결과 화면을 다시 그리되 보던 탭·위치는 
 const UPERR = { time: '하프 기록은 1~4시간만 올릴 수 있어요.', full: '이번 주 리더보드가 꽉 찼어요. 운영진에게 알려 주세요.', busy: '지금 올리는 사람이 많아요. 잠시 뒤 다시 눌러 주세요.', closed: '이번 주 기록 접수가 끝났어요.', id: '휴대폰 번호표를 만들지 못했어요. 새로고침 뒤 다시 눌러 주세요.', bad: '보낸 내용을 읽지 못했어요. 다시 눌러 주세요.' };
 async function upload(){
   if (upBusy || !cur) return;
-  const my = cur; upBusy = true; upNote = '올리는 중…'; rerender();
-  let j = null, sent = false;
+  const my = cur; upBusy = my;
+  const note = m => { if (cur === my) upNote = m; }; // 다른 결과로 바뀌었으면 옛 안내는 넘기지 않는다
+  note('올리는 중…'); rerender();
+  let j = null;
   try {
     const res = await fetch(SHEET_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-      body: JSON.stringify({ wk: WEEK, id: devId(), t: my.t, nick: pubPick ? my.nick : '', pub: pubPick, crew: my.crew }) });
-    sent = true; j = await res.json();
+      body: JSON.stringify({ wk: WEEK, id: devId(), t: my.t, nick: pubPick && pubFor === my.nick ? my.nick : '', pub: pubPick && pubFor === my.nick, crew: my.crew }) });
+    j = await res.json();
   } catch {}
-  let ok = false;
-  if (!j) upNote = sent ? '저장 여부를 확인하지 못했어요. 순위 새로고침으로 확인해 주세요.' : '올리지 못했어요. 인터넷 연결을 확인하고 다시 눌러 주세요.';
-  else if (!j.ok) upNote = UPERR[j.err] || '올리지 못했어요. 잠시 뒤 다시 눌러 주세요.';
-  else if (j.hidden) upNote = '저장했지만 운영진이 숨긴 기록이라 리더보드에는 안 보여요.';
-  else ok = true;
-  if (ok) {
-    const loaded = await loadBoard();
-    upNote = (j.updated ? '내 기록을 바꿨어요. ' : '저장했어요. ') + (loaded ? '리더보드에 반영됐어요.' : '순위는 아직 못 불러왔어요. 순위 새로고침을 눌러 주세요.');
-    if (loaded && cur === my) upCur = my;
-    if (!idSaved) upNote += ' (이 브라우저는 저장이 막혀 있어 다음에 열면 새 기록으로 올라가요.)';
+  if (!j) note('저장 여부를 확인하지 못했어요. 순위 새로고침으로 확인하고, 없으면 다시 눌러 주세요.');
+  else if (!j.ok) note(UPERR[j.err] || '올리지 못했어요. 잠시 뒤 다시 눌러 주세요.');
+  else if (j.hidden) note('저장했지만 운영진이 숨긴 기록이라 리더보드에는 안 보여요.');
+  else {
+    const res = await loadBoard();
+    if (res === 'ok' && cur === my) upCur = my;
+    note((j.updated ? '내 기록을 바꿨어요. ' : '저장했어요. ') + (res === 'ok' ? '리더보드에 반영됐어요.' : '순위는 아직 못 불러왔어요. 순위 새로고침을 눌러 주세요.') + (idSaved ? '' : ' (이 브라우저는 저장이 막혀 있어 다음에 열면 새 기록으로 올라가요.)'));
   }
-  upBusy = false;
-  if (cur === my) rerender();
+  upBusy = null;
+  rerender(); // 지금 보이는 화면의 버튼 상태는 항상 되살린다
 }
 loadBoard().then(rerender); // 결과를 먼저 본 사람에게도 불러온 순위를 반영
 
